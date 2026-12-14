@@ -1,0 +1,40 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build outputs
+build/
+dist/
+out/
+target/
+bin/
+obj/
+
+# Android
+*.apk
+*.aab
+.gradle/
+local.properties
+captures/
+
+# iOS / Xcode
+DerivedData/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+Pods/
+
+# Node / web tooling
+node_modules/
+
+# Secrets
+.env
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
