@@ -1,0 +1,18 @@
+{"id":"MIX-001","req":["FR-MIX-05","FR-LID-01"],"layer":"L1","status":"active","mode":"AUTO","input":"wo jintian bu qu gongsi","expect":[{"kind":"top1","text":"我今天不去公司"}],"note":"需求原文示例，AUTO 模式"}
+{"id":"MIX-002","req":["FR-MIX-05","FR-LID-01"],"layer":"L1","status":"active","mode":"AUTO","input":"kyou kaisha ni ikanai","expect":[{"kind":"in_top","k":3,"any_of":["今日会社に行かない","今日は会社に行かない","今日、会社に行かない"]}],"note":"需求原文示例，AUTO 模式；补「は」见 JA-002"}
+{"id":"MIX-003","req":["FR-MIX-06","FR-MIX-07"],"layer":"L1","status":"active","mode":"AUTO","input":"zailiucard","expect":[{"kind":"in_top","k":3,"any_of":["在留カード"]}],"note":"需求原文示例。拼音→日语词 + 英语→外来语；外来语依赖 JMdict 数据包（CC BY-SA，data-sources.md §1.4）"}
+{"id":"MIX-004","req":["FR-MIX-06","FR-MIX-07"],"layer":"L1","status":"active","mode":"AUTO","input":"shengdixunlitour","expect":[{"kind":"in_top","k":3,"any_of":["聖地巡礼ツアー"]}],"note":"需求原文示例。同上"}
+{"id":"MIX-005","req":["FR-MIX-05","FR-MIX-06"],"layer":"L1","status":"active","mode":"AUTO","input":"mingtian kaigi","expect":[{"kind":"in_top","k":5,"any_of":["明日会議","明日の会議"]}],"note":"需求原文示例。L1 只能给出「明日会議」（拼音 mingtian 因后接日语而选日语词「明日」）；补「の」见 MIX-006"}
+{"id":"MIX-006","req":["FR-MIX-05","FR-PRD-01"],"layer":"L2","status":"active","mode":"AUTO","input":"mingtian kaigi","expect":[{"kind":"in_top","k":3,"any_of":["明日の会議"]}],"note":"需求原文的期望结果：补助词「の」"}
+{"id":"MIX-007","req":["FR-MIX-05","FR-MIX-08"],"layer":"L1","status":"active","mode":"AUTO","input":"sqlserver no settei","expect":[{"kind":"in_top","k":3,"any_of":["SQL Serverの設定"]}],"note":"需求原文示例"}
+{"id":"MIX-008","req":["FR-MIX-05","FR-MIX-08"],"layer":"L1","status":"active","mode":"AUTO","input":"qingqueren sql","expect":[{"kind":"in_top","k":3,"any_of":["请确认SQL","请确认 SQL"]}],"note":"需求原文示例的前半；「SQLを確認してください」是翻译，见 L3-010"}
+{"id":"MIX-009","req":["FR-MIX-05"],"layer":"L1","status":"active","mode":"AUTO","input":"zhege bug xiufu le","expect":[{"kind":"in_top","k":3,"any_of":["这个bug修复了","这个 bug 修复了"]}],"note":"中文里夹英文词"}
+{"id":"MIX-010","req":["FR-MIX-05","FR-MIX-08"],"layer":"L1","status":"active","mode":"AUTO","input":"docker de peizhi","expect":[{"kind":"in_top","k":3,"any_of":["Docker的配置","Docker 的配置"]}]}
+{"id":"MIX-011","req":["FR-MIX-05","FR-MIX-07","FR-MIX-08"],"layer":"L1","status":"active","mode":"AUTO","input":"oracle no install","expect":[{"kind":"in_top","k":3,"any_of":["Oracleのインストール"]}],"note":"术语保留英文 + install→インストール"}
+{"id":"MIX-012","req":["FR-MIX-05","FR-MIX-08"],"layer":"L1","status":"active","mode":"AUTO","input":"aws shang de ec2","expect":[{"kind":"in_top","k":3,"any_of":["AWS上的EC2","AWS 上的 EC2"]}]}
+{"id":"MIX-013","req":["FR-MIX-06"],"layer":"L1","status":"active","mode":"AUTO","input":"zailiu","expect":[{"kind":"in_top","k":5,"any_of":["在留"]}],"note":"拼音→日语词（中文里不常用此词）"}
+{"id":"MIX-014","req":["FR-MIX-06"],"layer":"L1","status":"active","mode":"JA","input":"huiyi","expect":[{"kind":"top1","text":"会議"}],"note":"JA 模式下拼音输入出日语词形（新字体）"}
+{"id":"MIX-015","req":["FR-MIX-06"],"layer":"L1","status":"active","mode":"JA","input":"shenqingshu","expect":[{"kind":"in_top","k":3,"any_of":["申請書"]}]}
+{"id":"MIX-016","req":["FR-MIX-06"],"layer":"L1","status":"active","mode":"JA","input":"gongzuo","expect":[{"kind":"in_top","k":5,"any_of":["工作"]}],"note":"日语「工作」(こうさく) 词义不同但词形存在；验证中日同形词不出错"}
+{"id":"MIX-017","req":["FR-MIX-07"],"layer":"L1","status":"active","mode":"JA","input":"meeting","expect":[{"kind":"in_top","k":5,"any_of":["ミーティング"]}],"note":"英语→外来语"}
+{"id":"MIX-018","req":["FR-MIX-05","FR-MIX-06"],"layer":"L1","status":"pending","mode":"AUTO","input":"riben de shinkansen","expect":[{"kind":"in_top","k":5,"any_of":["日本的新幹線"]}],"note":"中文句中夹日语罗马字词。是否应出「日本的新干线」（中文化）待讨论"}

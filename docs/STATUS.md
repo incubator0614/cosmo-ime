@@ -37,7 +37,7 @@
 | T-008 | ✅ 完成（2026-12-14，Claude Opus 5.5）词库数据源调查：中文词库、日语词库、英语词表、英→片假名外来语、汉字→拼音映射；逐个查许可证与体积 | — | 中 | `docs/research/data-sources.md` |
 | T-009 | ✅ 完成（2026-12-14，Claude Opus 5.5）Windows TSF 技术要点：注册与安装权限、x86/x64/ARM64、AppContainer/低完整性进程的 IPC、密码框识别（InputScope）、目标应用的已知问题 | — | 强 | `docs/research/tsf-notes.md` |
 | T-010 | 混合解码可行性原型（Python，`prototypes/mixed-decode/`）：用小词表验证「拼音索引日语词库 + 英语外来语」的统一网格解码思路，不追求性能 | T-008 部分 | 强 | 原型 + `docs/research/mixed-decode-spike.md` |
-| T-011 | Golden 测试用例集：按 FR-MIX/FR-LID/FR-COR 编写输入→期望候选，标明期望层（L1/L2/L3），格式要可被任何语言的测试读取（如 TSV/JSON） | — | 中 | `tests/golden/` |
+| T-011 | ✅ 完成（2026-12-14，Claude Opus 5.5）Golden 测试用例集：按 FR-MIX/FR-LID/FR-COR 编写输入→期望候选，标明期望层（L1/L2/L3），格式要可被任何语言的测试读取（如 TSV/JSON） | — | 中 | `tests/golden/` |
 | T-012 | L3 基线：在**非当前机器**上安装 Ollama，评测 2–3 个小模型的翻译/敬语质量与延迟（P50/P95/P99）。**阻塞于 D-4** | D-4 | 中 | `docs/research/local-llm-baseline.md` |
 | T-013 | 选型汇总：比较表 + 推荐路线 + 许可证影响 → ADR | T-001～T-009 | 强 | `docs/research/comparison.md` + `docs/adr/0002-*.md` |
 | T-014 | ARCHITECTURE.md 定稿（模块、进程、IPC、数据格式、线程模型） | T-013 | 强 | `ARCHITECTURE.md` + ADR |
@@ -47,6 +47,9 @@
 T-001～T-009、T-011 互相独立，可由不同模型并行进行（各自只改自己的产出文件 + 本文件中自己那一行）。
 
 ## 发现的问题 / 待办（不属于当前任务的）
+
+- T-014 需决定：组字时「分隔」用哪个键（空格通常是选词键），golden 用例中的空格只表示分隔，见 tests/golden/README.md「空格」。
+- 需求原文示例「kyou kaisha ni ikanai → 今日は…」「mingtian kaigi → 明日の会議」需要补助词，属于 L2，不是 L1（已拆成 L1/L2 两条用例）。
 
 - Phase 2 实测（ADR 0003）：Win32 `ES_PASSWORD`、WPF `PasswordBox`、终端密码提示在 TSF 下输入法实际能看到什么。
 
@@ -60,6 +63,12 @@ T-001～T-009、T-011 互相独立，可由不同模型并行进行（各自只�
 ## 交接记录
 
 新记录追加在最上面。
+
+### 2026-12-14（6）— Claude Opus 5.5（Claude Code）
+
+- 完成 T-011：`tests/golden/`（README 定义格式与断言类型；7 个 JSONL 文件共 108 条：L1 active 87、L1 pending 1、L2 6、L3 14）；`validate.py` 只做格式与需求编号校验，已运行通过，并用故意写错的用例确认能报错。
+- 用例中的期望结果由 Claude 编写，**尚未经负责人或母语者复核**；尤其是 L3 参考答案和 LID 的上下文用例，建议负责人抽查。
+- 下一步：T-010（混合解码 Python 原型，可直接用 golden 的 MIX/LID 用例做验证）。
 
 ### 2026-12-14（5）— Claude Opus 5.5（Claude Code）
 

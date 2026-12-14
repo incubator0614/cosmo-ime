@@ -1,0 +1,11 @@
+{"id":"EN-001","req":["FR-MIX-04"],"layer":"L1","status":"active","mode":"EN","input":"hello","expect":[{"kind":"top1","text":"hello"}]}
+{"id":"EN-002","req":["FR-MIX-04","FR-LID-06"],"layer":"L1","status":"active","mode":"EN","input":"nihao","expect":[{"kind":"top1","text":"nihao"}],"note":"EN 模式下不得转换成中文"}
+{"id":"EN-003","req":["FR-MIX-04","FR-LID-06"],"layer":"L1","status":"active","mode":"EN","input":"kaigi","expect":[{"kind":"top1","text":"kaigi"}]}
+{"id":"EN-004","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"postgresql","expect":[{"kind":"in_top","k":3,"any_of":["PostgreSQL"]}],"note":"术语大小写规范"}
+{"id":"EN-005","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"sqlserver","expect":[{"kind":"in_top","k":3,"any_of":["SQL Server"]}]}
+{"id":"EN-006","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"javascript","expect":[{"kind":"in_top","k":3,"any_of":["JavaScript"]}]}
+{"id":"EN-007","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"github","expect":[{"kind":"in_top","k":3,"any_of":["GitHub"]}]}
+{"id":"EN-008","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"db2","expect":[{"kind":"in_top","k":3,"any_of":["DB2"]}]}
+{"id":"EN-009","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"oracle","expect":[{"kind":"in_top","k":3,"any_of":["Oracle"]}]}
+{"id":"EN-010","req":["FR-MIX-08","FR-PRD-04"],"layer":"L1","status":"active","mode":"AUTO","input":"c++","expect":[{"kind":"in_top","k":3,"any_of":["C++"]}],"note":"+ 不得被当作标点转换"}
+{"id":"EN-011","req":["FR-MIX-04"],"layer":"L1","status":"active","mode":"AUTO","input":"user_id","expect":[{"kind":"top1","text":"user_id"}],"note":"标识符原样保留"}

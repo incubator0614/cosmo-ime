@@ -1,0 +1,14 @@
+{"id":"LID-001","req":["FR-LID-04"],"layer":"L1","status":"active","mode":"AUTO","input":"ai","expect":[{"kind":"langs_in_top","k":9,"langs":["zh","ja","en"]}],"note":"需求原文点名的歧义输入：爱 / あい・愛 / ai"}
+{"id":"LID-002","req":["FR-LID-04"],"layer":"L1","status":"active","mode":"AUTO","input":"an","expect":[{"kind":"langs_in_top","k":9,"langs":["zh","ja","en"]}],"note":"安 / あん・案 / an"}
+{"id":"LID-003","req":["FR-LID-04"],"layer":"L1","status":"active","mode":"AUTO","input":"shi","expect":[{"kind":"langs_in_top","k":9,"langs":["zh","ja","en"]}],"note":"是 / し・市 / shi"}
+{"id":"LID-004","req":["FR-LID-04"],"layer":"L1","status":"active","mode":"AUTO","input":"kai","expect":[{"kind":"langs_in_top","k":9,"langs":["zh","ja"]}],"note":"开 / 会・回"}
+{"id":"LID-005","req":["FR-LID-05","FR-LID-06"],"layer":"L1","status":"active","mode":"ZH","input":"shi","expect":[{"kind":"top1","text":"是"}],"note":"ZH 模式优先中文"}
+{"id":"LID-006","req":["FR-LID-05","FR-LID-06"],"layer":"L1","status":"active","mode":"JA","input":"shi","expect":[{"kind":"ranked_above","higher":"し","lower":"是"}],"note":"JA 模式优先日语"}
+{"id":"LID-007","req":["FR-LID-05","FR-LID-06"],"layer":"L1","status":"active","mode":"EN","input":"shi","expect":[{"kind":"top1","text":"shi"}]}
+{"id":"LID-008","req":["FR-LID-05","FR-LID-06"],"layer":"L1","status":"active","mode":"ZH","input":"huiyi","expect":[{"kind":"top1","text":"会议"}]}
+{"id":"LID-009","req":["FR-LID-01","FR-LID-02"],"layer":"L1","status":"active","mode":"AUTO","input":"konnichiha","expect":[{"kind":"top1","text":"こんにちは"}],"note":"只符合罗马字（konnichiha 不是合法拼音串）"}
+{"id":"LID-010","req":["FR-LID-01","FR-LID-02"],"layer":"L1","status":"active","mode":"AUTO","input":"nihaoma","expect":[{"kind":"top1","text":"你好吗"}],"note":"只符合拼音"}
+{"id":"LID-011","req":["FR-LID-01","FR-LID-02"],"layer":"L1","status":"active","mode":"AUTO","input":"because","expect":[{"kind":"top1","text":"because"}],"note":"只符合英语"}
+{"id":"LID-012","req":["FR-LID-02","FR-PRD-02"],"layer":"L2","status":"active","mode":"AUTO","context":"明日の","input":"huiyi","expect":[{"kind":"ranked_above","higher":"会議","lower":"会议"}],"note":"前文是日语 → 日语词形优先（读取前文属 C5，测试时视为已允许）"}
+{"id":"LID-013","req":["FR-LID-02","FR-PRD-02"],"layer":"L2","status":"active","mode":"AUTO","context":"我们明天开","input":"huiyi","expect":[{"kind":"ranked_above","higher":"会议","lower":"会議"}],"note":"前文是中文 → 中文词形优先"}
+{"id":"LID-014","req":["FR-LID-02"],"layer":"L2","status":"active","mode":"AUTO","context":"あなたを","input":"ai","expect":[{"kind":"ranked_above","higher":"愛","lower":"爱"}],"note":"日语前文下歧义输入 ai 优先日语词形"}

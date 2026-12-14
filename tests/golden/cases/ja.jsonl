@@ -1,0 +1,21 @@
+{"id":"JA-001","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"kyou kaisha ni ikanai","expect":[{"kind":"in_top","k":3,"any_of":["今日会社に行かない","今日、会社に行かない"]}],"note":"需求原文示例。原文期望「今日は会社に行かない」，但输入里没有「は/wa」，补出助词属于 L2，见 JA-002"}
+{"id":"JA-002","req":["FR-MIX-03","FR-PRD-01"],"layer":"L2","status":"active","mode":"JA","input":"kyou kaisha ni ikanai","expect":[{"kind":"in_top","k":5,"any_of":["今日は会社に行かない"]}],"note":"需求原文的期望结果：补助词「は」"}
+{"id":"JA-003","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"kyouhakaishaniikanai","expect":[{"kind":"in_top","k":3,"any_of":["今日は会社に行かない"]}],"note":"连续输入，含助词"}
+{"id":"JA-004","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"konnichiha","expect":[{"kind":"top1","text":"こんにちは"}]}
+{"id":"JA-005","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"arigatou","expect":[{"kind":"in_top","k":3,"any_of":["ありがとう"]}]}
+{"id":"JA-006","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"toukyou","expect":[{"kind":"top1","text":"東京"}]}
+{"id":"JA-007","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"shinkansen","expect":[{"kind":"top1","text":"新幹線"}]}
+{"id":"JA-008","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"nihongo","expect":[{"kind":"top1","text":"日本語"}]}
+{"id":"JA-009","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"kaigi","expect":[{"kind":"top1","text":"会議"}]}
+{"id":"JA-010","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"shinnyuushain","expect":[{"kind":"in_top","k":3,"any_of":["新入社員"]}],"note":"nn → ん"}
+{"id":"JA-011","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"kon'yaku","expect":[{"kind":"in_top","k":5,"any_of":["婚約"]}],"note":"n' 区分 ん+や 与 にゃ"}
+{"id":"JA-012","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"konyaku","expect":[{"kind":"in_top","k":9,"any_of":["こにゃく"]}],"note":"标准罗马字规则：无 n' 时 nya 读作 にゃ。是否额外给出纠错候选「婚約」由 FR-COR 决定，这里不断言"}
+{"id":"JA-013","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"konpyu-ta-","expect":[{"kind":"top1","text":"コンピューター"}],"note":"- 输入长音"}
+{"id":"JA-014","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"kitte","expect":[{"kind":"in_top","k":5,"any_of":["切手"]}],"note":"促音"}
+{"id":"JA-015","req":["FR-MIX-03","FR-DIC-02"],"layer":"L1","status":"active","mode":"JA","input":"shougaihoukokusho","expect":[{"kind":"in_top","k":3,"any_of":["障害報告書"]}]}
+{"id":"JA-016","req":["FR-MIX-03","FR-DIC-02"],"layer":"L1","status":"active","mode":"JA","input":"sekkeisho","expect":[{"kind":"in_top","k":3,"any_of":["設計書"]}]}
+{"id":"JA-017","req":["FR-MIX-03","FR-DIC-02"],"layer":"L1","status":"active","mode":"JA","input":"tesutoshiyousho","expect":[{"kind":"in_top","k":3,"any_of":["テスト仕様書"]}]}
+{"id":"JA-018","req":["FR-MIX-03"],"layer":"L1","status":"active","mode":"JA","input":"yoroshikuonegaiitashimasu","expect":[{"kind":"in_top","k":3,"any_of":["よろしくお願いいたします","宜しくお願い致します","よろしくお願い致します"]}]}
+{"id":"JA-019","req":["FR-MIX-09"],"layer":"L1","status":"active","mode":"JA","input":"2026nen12gatsu14nichi","expect":[{"kind":"in_top","k":3,"any_of":["2026年12月14日"]}]}
+{"id":"JA-020","req":["FR-MIX-09"],"layer":"L1","status":"active","mode":"JA","input":",","expect":[{"kind":"top1","text":"、"}]}
+{"id":"JA-021","req":["FR-MIX-09"],"layer":"L1","status":"active","mode":"JA","input":".","expect":[{"kind":"top1","text":"。"}]}

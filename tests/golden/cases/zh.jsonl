@@ -1,0 +1,18 @@
+{"id":"ZH-001","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"wo jintian bu qu gongsi","expect":[{"kind":"in_top","k":3,"any_of":["我今天不去公司"]}],"note":"需求原文示例"}
+{"id":"ZH-002","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"woaini","expect":[{"kind":"top1","text":"我爱你"}]}
+{"id":"ZH-003","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"zhongguo","expect":[{"kind":"top1","text":"中国"}]}
+{"id":"ZH-004","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"beijingdaxue","expect":[{"kind":"in_top","k":3,"any_of":["北京大学"]}]}
+{"id":"ZH-005","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"xian","expect":[{"kind":"in_top","k":5,"any_of":["先"]},{"kind":"in_top","k":9,"any_of":["西安"]}],"note":"音节切分歧义：xian / xi'an"}
+{"id":"ZH-006","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"xi'an","expect":[{"kind":"top1","text":"西安"}],"note":"显式隔音符"}
+{"id":"ZH-007","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"women xianzai kaishi kaihui","expect":[{"kind":"in_top","k":3,"any_of":["我们现在开始开会"]}]}
+{"id":"ZH-008","req":["FR-MIX-01","FR-PRD-04"],"layer":"L1","status":"active","mode":"ZH","input":"shujuku","expect":[{"kind":"top1","text":"数据库"}]}
+{"id":"ZH-009","req":["FR-MIX-01","FR-PRD-04"],"layer":"L1","status":"active","mode":"ZH","input":"ceshiyongli","expect":[{"kind":"in_top","k":3,"any_of":["测试用例"]}]}
+{"id":"ZH-010","req":["FR-MIX-02"],"layer":"L1","status":"active","mode":"ZH","input":"zg","expect":[{"kind":"in_top","k":5,"any_of":["中国"]}],"note":"简拼"}
+{"id":"ZH-011","req":["FR-MIX-02"],"layer":"L1","status":"active","mode":"ZH","input":"nh","expect":[{"kind":"in_top","k":5,"any_of":["你好"]}]}
+{"id":"ZH-012","req":["FR-MIX-02"],"layer":"L1","status":"active","mode":"ZH","input":"bjdx","expect":[{"kind":"in_top","k":5,"any_of":["北京大学"]}]}
+{"id":"ZH-013","req":["FR-MIX-01","FR-MIX-02"],"layer":"L1","status":"active","mode":"ZH","input":"zhongg","expect":[{"kind":"in_top","k":5,"any_of":["中国"]}],"note":"全拼与简拼混合"}
+{"id":"ZH-014","req":["FR-MIX-09"],"layer":"L1","status":"active","mode":"ZH","input":"2026nian12yue14ri","expect":[{"kind":"in_top","k":3,"any_of":["2026年12月14日"]}]}
+{"id":"ZH-015","req":["FR-MIX-09"],"layer":"L1","status":"active","mode":"ZH","input":",","expect":[{"kind":"top1","text":"，"}],"note":"中文模式标点为全角"}
+{"id":"ZH-016","req":["FR-MIX-09"],"layer":"L1","status":"active","mode":"ZH","input":".","expect":[{"kind":"top1","text":"。"}]}
+{"id":"ZH-017","req":["FR-MIX-01"],"layer":"L1","status":"active","mode":"ZH","input":"lv","expect":[{"kind":"in_top","k":5,"any_of":["绿","率","旅"]}],"note":"ü 用 v 输入"}
+{"id":"ZH-018","req":["FR-MIX-01","FR-DIC-02"],"layer":"L1","status":"active","mode":"ZH","input":"zhangaibaogao","expect":[{"kind":"in_top","k":3,"any_of":["障碍报告","故障报告"]}],"note":"中文语境的「障害报告」；日语见 JA 用例"}

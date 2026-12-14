@@ -1,0 +1,12 @@
+{"id":"COR-001","req":["FR-COR-01","FR-COR-02","FR-COR-06"],"layer":"L1","status":"active","mode":"AUTO","input":"databse","expect":[{"kind":"in_top","k":5,"any_of":["database"]},{"kind":"raw_kept","k":9}],"note":"需求原文示例：漏字母"}
+{"id":"COR-002","req":["FR-COR-02","FR-COR-06"],"layer":"L1","status":"active","mode":"AUTO","input":"orcale","expect":[{"kind":"in_top","k":5,"any_of":["Oracle"]},{"kind":"raw_kept","k":9}],"note":"需求原文示例：顺序颠倒 + 术语大小写"}
+{"id":"COR-003","req":["FR-COR-03","FR-COR-06"],"layer":"L1","status":"active","mode":"AUTO","input":"konnichwa","expect":[{"kind":"in_top","k":5,"any_of":["こんにちは"]}],"note":"需求原文示例：罗马字漏字母（konnichiwa）"}
+{"id":"COR-004","req":["FR-COR-01","FR-COR-02"],"layer":"L1","status":"active","mode":"AUTO","input":"pyhton","expect":[{"kind":"in_top","k":5,"any_of":["Python"]},{"kind":"raw_kept","k":9}],"note":"顺序颠倒"}
+{"id":"COR-005","req":["FR-COR-01"],"layer":"L1","status":"active","mode":"ZH","input":"zhognguo","expect":[{"kind":"in_top","k":5,"any_of":["中国"]}],"note":"拼音顺序颠倒"}
+{"id":"COR-006","req":["FR-COR-01"],"layer":"L1","status":"active","mode":"ZH","input":"xiexei","expect":[{"kind":"in_top","k":5,"any_of":["谢谢"]}],"note":"拼音顺序颠倒"}
+{"id":"COR-007","req":["FR-COR-01"],"layer":"L1","status":"active","mode":"ZH","input":"nihap","expect":[{"kind":"in_top","k":5,"any_of":["你好"]}],"note":"相邻键误触（o→p）"}
+{"id":"COR-008","req":["FR-COR-01"],"layer":"L1","status":"active","mode":"JA","input":"arigatpu","expect":[{"kind":"in_top","k":5,"any_of":["ありがとう"]}],"note":"罗马字相邻键误触（o→p）"}
+{"id":"COR-009","req":["FR-COR-01"],"layer":"L1","status":"active","mode":"AUTO","input":"recieve","expect":[{"kind":"in_top","k":5,"any_of":["receive"]},{"kind":"raw_kept","k":9}],"note":"英语常见拼写错误"}
+{"id":"COR-010","req":["FR-COR-02"],"layer":"L1","status":"active","mode":"AUTO","input":"kubernets","expect":[{"kind":"in_top","k":5,"any_of":["Kubernetes"]},{"kind":"raw_kept","k":9}],"note":"术语漏字母"}
+{"id":"COR-011","req":["FR-COR-06"],"layer":"L1","status":"active","mode":"AUTO","input":"teh","expect":[{"kind":"raw_kept","k":9}],"note":"即使有明显的纠错候选（the），原始输入也必须保留可选"}
+{"id":"COR-012","req":["FR-COR-04"],"layer":"L2","status":"active","mode":"ZH","context":"这是一个很","input":"zhongyao","expect":[{"kind":"top1","text":"重要"}],"note":"同音词按上下文选择，避免「中药」"}
