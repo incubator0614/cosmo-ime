@@ -3,14 +3,15 @@
 > 每个 agent 会话开始时读、结束时更新（规则见 [AGENTS.md](../AGENTS.md) §2）。
 > 只写事实。未验证的内容写「未验证」。
 
-**当前阶段：** Phase 0（技术调查）— 未开始
+**当前阶段：** Phase 0（技术调查）— 进行中
 **最后更新：** 2026-12-14（Claude Opus 5.5）
 
 ## 待负责人决定
 
 | # | 事项 | 提出日期 | 状态 |
 |---|---|---|---|
-| D-1 | 安装开发工具链：VS 2022 的「使用 C++ 的桌面开发」工作负载 + Windows 11 SDK（需管理员权限）；Rust、CMake 可用户级安装 | 2026-12-14 | 等待答复 |
+| D-1 | 安装开发工具链：VS 2022 的「使用 C++ 的桌面开发」工作负载 + Windows 11 SDK（需管理员权限）；Rust、CMake 可用户级安装 | 2026-12-14 | **延后**：当前机器是公司域管理的电脑（C 盘剩余约 30GB），负责人决定暂不安装；需要编译的任务等换机器或另行决定 |
+| D-4 | 开发机：本地 LLM（Ollama）不在当前机器上部署；T-012 需要另一台机器或改用其他方案 | 2026-12-14 | 等负责人安排 |
 | D-2 | 项目许可证（Phase 0 调研后给出选项） | 2026-12-14 | 等调研 |
 | D-3 | 代码签名证书（付费，可延后到 Phase 2 以后） | 2026-12-14 | 延后 |
 
@@ -25,9 +26,9 @@
 
 | ID | 任务 | 依赖 | 建议模型档位 | 产出 |
 |---|---|---|---|---|
-| T-001 | 调研 librime：源码结构、引擎架构、C API、词库/schema 机制、构建方式、LICENSE、维护状态 | — | 中 | `docs/research/librime.md` |
-| T-002 | 调研 Weasel：TSF 实现、DLL 与服务进程的 IPC、候选窗、安装器、LICENSE（含各子组件） | — | 强 | `docs/research/weasel.md` |
-| T-003 | 调研 Mozc：转换引擎、Windows TSF 实现、进程结构、构建（Bazel）、代码与**数据**的许可证 | — | 强 | `docs/research/mozc.md` |
+| T-001 | ✅ 完成（2026-12-14，Claude Opus 5.5）调研 librime：源码结构、引擎架构、C API、词库/schema 机制、构建方式、LICENSE、维护状态 | — | 中 | `docs/research/librime.md` |
+| T-002 | ✅ 完成（2026-12-14，Claude Opus 5.5）调研 Weasel：TSF 实现、DLL 与服务进程的 IPC、候选窗、安装器、LICENSE（含各子组件） | — | 强 | `docs/research/weasel.md` |
+| T-003 | ✅ 完成（2026-12-14，Claude Opus 5.5）调研 Mozc：转换引擎、Windows TSF 实现、进程结构、构建（Bazel）、代码与**数据**的许可证 | — | 强 | `docs/research/mozc.md` |
 | T-004 | 调研 Metasequoia IME（先确认仓库地址、是否开源、语言、TSF） | — | 中 | `docs/research/metasequoia.md` |
 | T-005 | 调研墨奇输入法（先确认开源范围与许可证） | — | 中 | `docs/research/moqi.md` |
 | T-006 | 调研 Cassotis IME | — | 中 | `docs/research/cassotis.md` |
@@ -36,19 +37,31 @@
 | T-009 | Windows TSF 技术要点：注册与安装权限、x86/x64/ARM64、AppContainer/低完整性进程的 IPC、密码框识别（InputScope）、目标应用的已知问题 | — | 强 | `docs/research/tsf-notes.md` |
 | T-010 | 混合解码可行性原型（Python，`prototypes/mixed-decode/`）：用小词表验证「拼音索引日语词库 + 英语外来语」的统一网格解码思路，不追求性能 | T-008 部分 | 强 | 原型 + `docs/research/mixed-decode-spike.md` |
 | T-011 | Golden 测试用例集：按 FR-MIX/FR-LID/FR-COR 编写输入→期望候选，标明期望层（L1/L2/L3），格式要可被任何语言的测试读取（如 TSV/JSON） | — | 中 | `tests/golden/` |
-| T-012 | 本机 L3 基线：安装 Ollama（用户级），评测 2–3 个小模型的翻译/敬语质量与延迟（P50/P95/P99） | — | 中 | `docs/research/local-llm-baseline.md` |
+| T-012 | L3 基线：在**非当前机器**上安装 Ollama，评测 2–3 个小模型的翻译/敬语质量与延迟（P50/P95/P99）。**阻塞于 D-4** | D-4 | 中 | `docs/research/local-llm-baseline.md` |
 | T-013 | 选型汇总：比较表 + 推荐路线 + 许可证影响 → ADR | T-001～T-009 | 强 | `docs/research/comparison.md` + `docs/adr/0002-*.md` |
 | T-014 | ARCHITECTURE.md 定稿（模块、进程、IPC、数据格式、线程模型） | T-013 | 强 | `ARCHITECTURE.md` + ADR |
+
+**当前机器上不要安装编译工具链和本地模型**（见 D-1、D-4）。只读源码的调研不受影响：源码浅克隆到仓库外的 `../cosmo-research-src/`，只阅读，不构建、不执行。
 
 T-001～T-009、T-011 互相独立，可由不同模型并行进行（各自只改自己的产出文件 + 本文件中自己那一行）。
 
 ## 发现的问题 / 待办（不属于当前任务的）
 
-（无）
+- Weasel 是 GPL-3.0：复用其代码会使整个项目 GPL 化。建议只参考结构，独立实现（交 T-013 / D-2）。
+- librime 的用户词库是 LevelDB 明文存储，且 `gear/memory.cc:149` 在 INFO 日志中写入词条文本 → 若采用 librime 需处理（SEC-09、个人词库加密）。
+- Weasel 的 IPC 客户端无总超时、同步阻塞；Mozc 客户端默认超时 30 秒 → Cosmo 的 DLL 端 IPC 必须有毫秒级超时并降级为直通（写入 ARCHITECTURE 时落实）。
+- Mozc OSS 词库（IPAdic + 沖縄辞書）许可证友好，可作为「拼音索引日语词库」的原料（T-008/T-010）。
 
 ## 交接记录
 
 新记录追加在最上面。
+
+### 2026-12-14（2）— Claude Opus 5.5（Claude Code）
+
+- 负责人决定：当前机器（公司域电脑）暂不装编译工具链与本地 LLM → D-1 延后，新增 D-4，T-012 标为阻塞。
+- 完成 T-001 / T-002 / T-003：`docs/research/librime.md`、`weasel.md`、`mozc.md`。源码浅克隆在仓库外 `../cosmo-research-src/`（librime 940d92c、weasel 78ca35b、mozc 2b9916d），只读未构建。
+- 三份报告中标 [待核实] 的点未验证（依赖库许可证逐个核对、Mozc TIP 按键路径实际超时、Mozc 是否提供 32 位 TIP、Weasel 是否可用户级安装）。
+- 建议下一步：T-008（词库数据源与许可证）和 T-009（TSF 技术要点）对选型影响最大；T-004～T-007 可交给便宜模型。
 
 ### 2026-12-14 — Claude Opus 5.5（Claude Code）
 
